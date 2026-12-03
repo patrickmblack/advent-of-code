@@ -1,7 +1,10 @@
 # Advent of Code Day 2
 
 track_raw = "roygbvroygbv"
-program = "roygbv"
+#program = "roygbv"
+
+with open('input.txt','rt') as input_text:
+    program = input_text.read()
 
 prev_step = track_raw[0]
 prev_pos = 0
