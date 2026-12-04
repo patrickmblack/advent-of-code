@@ -1,7 +1,7 @@
 # Advent of Code Day 2
 
 track_raw = "roygbvroygbv"
-program_raw = "vrvbvg"
+#program_raw = "roygbvroygbvroygbv"
 
 track_ref = "roygbv"
 track_dict = {}
@@ -9,13 +9,15 @@ track_dict = {}
 for index,letter in enumerate(track_ref):
     track_dict[letter] = index
 
-#with open('input.txt','rt') as input_text:
-#    program_raw = input_text.read()
+with open('input.txt','rt') as input_text:
+    program_raw = input_text.read().replace('\n','')
 
 def main():
-    #moves = programmed_route(, track_rawprogram_raw)
-    #print("Program took " + str(moves) +" moves to complete")
-    optimize_program(track_raw, program_raw)
+    moves = programmed_route(track_raw, program_raw)
+    print('unoptimized moves: ' + str(moves))
+    new_program = optimize_program(track_raw, program_raw)
+    moves_optimal = programmed_route(track_raw, new_program)
+    print('optimized moves: ' + str(moves_optimal))
     
 def programmed_route(track, program):
     prev_step = track[0]
@@ -53,23 +55,17 @@ def optimize_program(track, program_original):
         candidate = ''
         for testes in program_uniques:
             score = distance_between(test, testes)
-            print('testing ' + testes)
+            #print('testing ' + testes)
             if score >= hiscore:
                 hiscore = score
                 candidate = testes
-                print(candidate)
+                #print(candidate)
         program_optimized += candidate
         program_uniques.remove(candidate)
-            
-    
-            
-            
-    
-    return program_uniques
+    return ''.join(sorted(program_original, key=program_optimized.index))
 
 def distance_between(first, second):
     return abs(track_dict[first]-track_dict[second])
-    
 
 
 if __name__ == "__main__":
