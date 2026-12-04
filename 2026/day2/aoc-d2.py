@@ -1,16 +1,23 @@
 # Advent of Code Day 2
 
 track_raw = "roygbvroygbv"
-#program_raw = "vvvvvv"
+program_raw = "vrvbvg"
 
-with open('input.txt','rt') as input_text:
-    program_raw = input_text.read()
+track_ref = "roygbv"
+track_dict = {}
+
+for index,letter in enumerate(track_ref):
+    track_dict[letter] = index
+
+#with open('input.txt','rt') as input_text:
+#    program_raw = input_text.read()
 
 def main():
-    moves = programmed_route(track_raw, program_raw)
-    print("Program took " + str(moves) +" moves to complete")
-
-def programmed_route(track,program):
+    #moves = programmed_route(, track_rawprogram_raw)
+    #print("Program took " + str(moves) +" moves to complete")
+    optimize_program(track_raw, program_raw)
+    
+def programmed_route(track, program):
     prev_step = track[0]
     prev_pos = 0
     total_moves = 0
@@ -31,5 +38,39 @@ def programmed_route(track,program):
         prev_step = step
     return total_moves
     
+def optimize_program(track, program_original):
+    sort_order = 'roygbv'
+    
+    program_uniques = sorted(set(program_original), key=sort_order.index)
+    test = program_uniques[0]
+    program_uniques.remove(test)
+    
+    program_optimized = ''+test
+
+    while len(program_uniques) > 0:
+        score = 0
+        hiscore = 0
+        candidate = ''
+        for testes in program_uniques:
+            score = distance_between(test, testes)
+            print('testing ' + testes)
+            if score >= hiscore:
+                hiscore = score
+                candidate = testes
+                print(candidate)
+        program_optimized += candidate
+        program_uniques.remove(candidate)
+            
+    
+            
+            
+    
+    return program_uniques
+
+def distance_between(first, second):
+    return abs(track_dict[first]-track_dict[second])
+    
+
+
 if __name__ == "__main__":
     main()
