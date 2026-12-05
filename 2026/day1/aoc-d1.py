@@ -6,7 +6,7 @@ numbers = []
 top_common_keys = []
 least_common = []
 
-with open('D:\\Users\\Patrick\\Documents\\CS\\Advent of Code\\Day 1\\input.txt','rt') as input_text:
+with open('input.txt','rt') as input_text:
     num = input_text.readlines()
 
 for i in num:
